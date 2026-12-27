@@ -1,83 +1,89 @@
-# PACK Interativo DAD — Trilha: Inovações Pedagógicas (Pack 01: Metanoia Docente)
-
-> **Projeto Descomplicando a Docência (DAD)** · Recurso Educacional Aberto (REA) em formato de Simulação Interativa da Prática Docente  
-> **Público:** Docentes, Coordenadores Pedagógicos, Orientadores e Formadores da Educação Básica  
-> **Tecnologia:** HTML5 Semântico + CSS3 Responsivo (`@media print` A4) + JavaScript ES6+ Vanilla (Zero dependências)
-
----
-
-## 1. Ficha Pedagógica
-
+# PACK Interativo DAD — Inovações Pedagógicas
+Recurso educacional aberto do Projeto **Descomplicando a Docência (DAD)** para formação inicial e continuada de docentes da Educação Básica.
+O conteúdo principal está concentrado em [`index.html`](./index.html), uma aplicação web responsiva, acessível e executável diretamente no navegador. Os arquivos `css/styles.css` e `js/app.js` não são necessários: o CSS e o JavaScript atuais estão incorporados ao `index.html`.
+## Ficha Pedagógica
 | Campo | Especificação |
 | :--- | :--- |
-| **Projeto** | Descomplicando a Docência (DAD) — Ecossistema MapEdTech |
-| **Trilha de Aprendizagem** | Inovações Pedagógicas (Área #1 no MapEdTech — 159 cursos mapeados) |
-| **Minicurso Piloto (Pack 01)** | *Metanoia Docente: Qual paradigma você pratica?* |
-| **Estratégia Didática** | Microlearning + Aprendizagem Baseada em Casos (CBL) + Simulação Ramificada |
-| **Carga Horária Sugerida** | 45 a 60 minutos (autoestudo assíncrono ou encontro formativo ATPC/HTPC) |
-| **Alinhamento Normativo** | BNCC (Competências Gerais 1, 2, 4, 5, 6, 7, 8, 9 e 10), BNC-Formação (Res. CNE/CP nº 2/2019), LBI (Lei nº 13.146/2015), LGPD (Lei nº 13.709/2018) |
-| **Referencial Base** | ENAP (2021) *Inovações em Tecnologia Educacional (Mód. 1)*; Cavalcante et al. (IPEA/ENAP, 2017) *Inovação no Setor Público*; Sakowski & Tóvolli (IPEA TD 2107, 2015) *Perspectivas da Complexidade para a Educação no Brasil* |
-| **Acessibilidade** | WCAG 2.1 Nível AA (alto contraste >= 4.5:1, skip-link, ARIA, teclado, SVGs com `<title>` e `<desc>`) |
-| **Telemetria / Privacidade** | Logs xAPI/H5P estritamente em memória RAM (`window.PACK_XAPI_LOG`), anonimizados, sem cookies ou PII (LGPD-compliant) |
+| **Produto** | PACK Piloto Interativo: *Inovação Pedagógica e Dilemas do Chão da Escola* |
+| **Projeto / organização** | Descomplicando a Docência (DAD) |
+| **Trilha** | Inovações Pedagógicas |
+| **Público-alvo** | Docentes, coordenadores pedagógicos, orientadores educacionais e formadores da Educação Básica |
+| **Modalidade** | Formação presencial, semipresencial ou autoestudo assíncrono |
+| **Carga horária sugerida** | 45 a 60 minutos |
+| **Estratégias didáticas** | Sensibilização por contexto real, problematização, microlearning, tomada de decisão e quiz formativo |
+| **Objetivos** | Problematizar o uso intencional da tecnologia na prática docente; reconhecer barreiras de acesso e de aprendizagem; aplicar critérios de desenho instrucional inclusivo; tomar decisões alinhadas à legislação e às políticas educacionais |
+| **Alinhamentos** | BNCC, BNC-Formação, Lei Brasileira de Inclusão (Lei nº 13.146/2015) e LGPD (Lei nº 13.709/2018) |
+| **Formato de entrega** | Página HTML5 responsiva, com navegação por quatro telas, teclado, impressão em A4 e telemetria em memória |
+| **Tecnologia** | HTML5, CSS3 e JavaScript ES6+; sem framework ou dependência externa |
+| **Acessibilidade** | Navegação por abas, link para pular conteúdo, estados ARIA, foco por teclado, SVG com título e descrição, contraste compatível com WCAG 2.1 AA |
+## Relação entre a Ficha e o `index.html`
+O `index.html` implementa o percurso da ficha em quatro etapas correspondentes aos elementos pedagógicos abaixo:
+| Etapa no arquivo | Identificador HTML | Função pedagógica |
+| :--- | :--- | :--- |
+| **1. #partiu** | `screen-0` | Contextualização, problematização investigativa e infográfico SVG do percurso formativo |
+| **2. Bora lá!** | `screen-1` | Microlearning em três cards sobre evidências, desenho instrucional inclusivo e escolha de estratégias |
+| **3. E aí, entendeu?** | `screen-2` | Dilema escolar interativo com alternativas, feedback imediato e identificação de acertos e distratores |
+| **4. Encarte Docente** | `screen-3` | Síntese normativa, orientação de governança, telemetria da sessão e exportação em PDF/A4 |
 
----
-
-## 2. Estrutura Dialógica e Recursos do Pack
-
-1. **`#partiu` (Sensibilização):** Caso disparador realista (*"A Sala dos Sonhos que Ninguém Usava"*), painel de evidências do MapEdTech, **Infográfico SVG #1** (Mapa Conceitual de Paradigmas) e acordeão acessível de problematização com 4 provocações.
-2. **`Bora lá!` (Simulador Ramificado):** Árvore de decisão em 3 estágios com ramificações reais, atualização em tempo real dos **4 indicadores de impacto ENAP** (*Gestão, Qualidade, Acesso/Equidade e Contemporaneidade*), **Infográfico SVG #2** (Fluxograma vivo) e feedback formativo imediato.
-3. **`E aí, entendeu?` (Banco de 6 Casos Práticos):** Seis dilemas reais da Educação Básica (turmas heterogêneas, inclusão de estudantes neurodivergentes/DUA, adaptação curricular transdisciplinar, uso de IA generativa na avaliação, *Learning Analytics* na prevenção de evasão e mediação com famílias/divisor digital), acompanhados de **5 Infográficos SVG inline (#3 a #7)**, alternativas A–E, resolução comentada passo a passo e diagnóstico individual de todos os distratores.
-4. **`Encarte Pedagógico Formador`:** Roteiro cronometrado de 60 minutos para ATPC/HTPC, rubrica formativa em 4 níveis, impressão A4 formatada (`@media print`) e console de exportação xAPI anonimizado.
-
----
-
-## 3. Árvore de Diretórios
-
-```text
-pack-dad-inovacoes-pedagogicas/
-├── index.html                  # Aplicação web semântica HTML5 + 7 SVGs inline acessíveis
-├── css/
-│   └── styles.css              # Design system mobile-first (:root), WCAG AA e @media print A4
-├── js/
-│   └── app.js                  # Motor ES6+ zero dependências (simulador, quiz, acordeão, xAPI)
-├── docs/
-│   ├── TRILHA_MINICURSOS.md    # Lista nominada dos 6 minicursos da trilha com objetivos
-│   └── RELATORIO_USO_IA.md     # Transparência de IA e protocolo Human-in-the-Loop (HITL)
-├── README.md                   # Documentação técnica e pedagógica do repositório
-├── LICENSE                     # Licença MIT (aplicável ao código-fonte)
-└── LICENSE-CONTENT.md          # Licença CC BY-SA 4.0 (aplicável ao conteúdo educacional)
+Na navegação superior, `#partiu`, `Bora lá!`, `E aí, entendeu?` e `Encarte Docente` representam as quatro telas do percurso. Os botões anterior/próximo e os atalhos `Alt + seta esquerda/direita` alteram a tela exibida. O conteúdo completo também é estruturado para impressão com `@media print`.
+O **Encarte Pedagógico** está integrado à quarta tela do `index.html`. Ele reúne o alinhamento normativo, a acessibilidade, a privacidade e o status da telemetria. A ação “Exportar PDF (A4)” chama a impressão do navegador. Para usá-lo em ATPC/HTPC, configure papel A4 e, quando necessário, desabilite cabeçalhos e rodapés do navegador.
+## Recursos implementados no `index.html`
+- Cabeçalho institucional e navegação por progresso.
+- Infográfico SVG inline com descrição acessível.
+- Acordeão de problematização.
+- Carrossel com três cards de microlearning.
+- Um dilema com alternativas e feedback formativo.
+- Quadro de alinhamento normativo e privacidade.
+- Registro de interações em `window.PACK_XAPI_LOG`, sem cookies ou PII.
+- Compatibilidade com despacho H5P/xAPI quando disponível.
+- Layout responsivo e versão para impressão em A4.
+Alguns textos do arquivo permanecem como modelos ou espaços reservados. Antes de uso formativo, o responsável pedagógico deve substituí-los pelos casos, evidências e objetivos finais aprovados pelo projeto.
+## Execução local
+O PACK não possui dependências externas nem processo de build:
+```bash
+git clone https://github.com/descomplicandoadocencia/pack-m-ip.git
+cd pack-m-ip
+python3 -m http.server 8080
 ```
+Acesse `http://localhost:8080`. Também é possível abrir o [`index.html`](./index.html) diretamente em um navegador moderno.
+## Publicação no GitHub Pages
+1. Mantenha o `index.html` na raiz do repositório.
+2. Em **Settings → Pages**, selecione **Deploy from a branch**.
+3. Escolha a branch `main` e a pasta `/ (root)`.
+4. Confirme a publicação em **Save**.
+## Uso em AVAs
+- **Link ou iframe:** publique o resultado no GitHub Pages ou em hospedagem institucional e insira o endereço em Moodle, Google Classroom ou AVAMEC.
+- **Pacote offline:** compacte a pasta em `.zip`, hospede o recurso no ambiente virtual e defina `index.html` como ponto de entrada.
+- **Telemetria:** `PACK_XAPI_LOG` é mantido apenas na memória da sessão. Integrações externas devem seguir o termo de consentimento institucional e a LGPD.
+## Licenciamento
+Este projeto adota licenciamento duplo:
+- **Código-fonte HTML/CSS/JavaScript:** [Licença MIT](./LICENSE).
+- **Conteúdo educacional:** [Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional](./LICENSE-CONTENT.md).
 
----
-
-## 4. Tutorial de Execução Local e Deploy
-
-### 4.1 Execução Local (Offline / Sem Servidor)
-Por não utilizar dependências externas nem chamadas de rede obrigatórias, basta:
-1. Baixar ou clonar este repositório.
-2. Abrir o arquivo `index.html` diretamente em qualquer navegador moderno (Chrome, Firefox, Edge ou Safari).
-3. *(Opcional)* Para testes com servidor local:
-   ```bash
-   python3 -m http.server 8080
-   # Acesse http://localhost:8080
-   ```
-
-### 4.2 Deploy no GitHub Pages (Gratuito)
-1. Crie um repositório no GitHub (ex.: `dad-pack-metanoia-docente`) e envie todos os arquivos preservando a árvore de diretórios.
-2. Acesse **Settings → Pages**.
-3. Em **Source**, selecione **Deploy from a branch**, escolha `main` e pasta `/ (root)`, e clique em **Save**.
-4. Em poucos minutos o Pack estará publicado em `https://<seu-usuario>.github.io/dad-pack-metanoia-docente/`.
-
-### 4.3 Integração em AVAs (Moodle, Google Classroom, AVAMEC)
-- **Link direto:** Publique via GitHub Pages ou Netlify e incorpore como recurso URL ou `<iframe>` responsivo.
-- **Pacote offline (Moodle):** Compacte a pasta em `.zip`, envie como recurso **Arquivo** no Moodle, descompacte e defina `index.html` como arquivo principal.
-- **Telemetria xAPI:** Para integração futura com LRS (Learning Record Store), intercepte `window.PACK_XAPI_LOG` respeitando o termo de consentimento institucional da LGPD.
-
----
-
-## 5. Licenciamento Duplo
-
-Este projeto adota **licenciamento duplo** para maximizar o reuso aberto tanto por desenvolvedores quanto por educadores:
-
-* **Código-fonte (`index.html` estrutura, `css/styles.css`, `js/app.js`):** licenciado sob a **Licença MIT** — consulte [`LICENSE`](./LICENSE).
-* **Conteúdo educacional (textos, casos práticos, roteiros de mediação, rubricas, lista de minicursos e infográficos SVG):** licenciado sob **Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)** — consulte [`LICENSE-CONTENT.md`](./LICENSE-CONTENT.md).
+## Como citar este PACK conforme a ABNT
+Para referências em trabalhos acadêmicos, planos de formação ou documentos institucionais, considere o Pack como uma autoria coletiva do Projeto **Descomplicando a Docência (DAD)**.
+### Referência — ABNT NBR 6023
+Sugestão para o repositório completo:
+> DESCOMPLICANDO A DOCÊNCIA (DAD). **PACK Interativo DAD — Inovações Pedagógicas**. [S. l.]: Projeto Descomplicando a Docência, 2026. Disponível em: https://github.com/descomplicandoadocencia/pack-m-ip. Acesso em: 27 dez. 2026.
+Sugestão para a experiência exibida no arquivo `index.html`:
+> DESCOMPLICANDO A DOCÊNCIA (DAD). **PACK Piloto: Inovação Pedagógica e Dilemas do Chão da Escola**. [S. l.: s. n.], 2026. 1 recurso eletrônico (HTML). Disponível em: https://github.com/descomplicandoadocencia/pack-m-ip/blob/main/index.html. Acesso em: 27 dez. 2026.
+### Citação no texto
+No sistema autor-data, utilize:
+- Primeira menção ou menção direta: `(DESCOMPLICANDO A DOCÊNCIA, 2026)`;
+- Forma narrativa: `Descomplicando a Docência (DAD, 2026)`.
+Sempre que citar uma adaptação ou transcrição de conteúdo, indique a mudança e mantenha a licença CC BY-SA 4.0. Exemplo: `(DESCOMPLICANDO A DOCÊNCIA, 2026, adaptado)`.
+### Dados sugeridos para atribuição
+- **Autor institucional:** Projeto Descomplicando a Docência (DAD)
+- **Título:** PACK Interativo DAD — Inovações Pedagógicas
+- **Ano:** 2026
+- **Versão:** conteúdo disponível neste repositório
+- **Licença:** Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional
+- **Endereço:** https://github.com/descomplicandoadocencia/pack-m-ip
+### Ao adaptar o conteúdo
+Uma atribuição que se adeque à licença deve informar:
+1. o título do PACK e o nome do Projeto DAD;
+2. o endereço do repositório original;
+3. o fato de que houve alterações, quando houver;
+4. o tipo de licença do original e o modo de distribuição da adaptação.
+Exemplo curto:
+> Adaptado de “PACK Interativo DAD — Inovações Pedagógicas”, do Projeto Descomplicando a Docência (DAD), disponível em https://github.com/descomplicandoadocencia/pack-m-ip, CC BY-SA 4.0.
