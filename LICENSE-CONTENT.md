@@ -1,6 +1,6 @@
 # Licença de Conteúdo Educacional — Creative Commons CC BY-SA 4.0
 
-Os materiais educacionais deste repositório — incluindo a **Trilha de Minicursos**, os **casos disparadores**, os **cenários do simulador ramificado**, o **banco de 6 casos práticos e diagnósticos de distratores**, os **7 infográficos vetoriais SVG**, o **Encarte Pedagógico Formador** e a documentação pedagógica em Markdown — são licenciados sob:
+Os materiais educacionais deste repositório — incluindo os **textos pedagógicos**, os **casos disparadores**, os **cenários de decisão**, o **dilema prático e seus feedbacks**, o **infográfico vetorial SVG inline**, o **Encarte Pedagógico Docente** e a documentação em Markdown — são licenciados sob:
 
 ## Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)
 
@@ -28,6 +28,53 @@ Resumo legível por humanos: <https://creativecommons.org/licenses/by-sa/4.0/dee
 
 ---
 
+## Como citar este PACK conforme a ABNT
+
+Para referências em trabalhos acadêmicos, planos de formação ou documentos institucionais, considere o Pack como uma autoria coletiva do Projeto **Descomplicando a Docência (DAD)**.
+
+### Referência — ABNT NBR 6023
+
+Sugestão para o repositório completo:
+
+> DESCOMPLICANDO A DOCÊNCIA (DAD). **PACK Interativo DAD — Inovações Pedagógicas**. [S. l.]: Projeto Descomplicando a Docência, 2026. Disponível em: https://github.com/descomplicandoadocencia/pack-m-ip. Acesso em: 27 dez. 2026.
+
+Sugestão para a experiência exibida no arquivo `index.html`:
+
+> DESCOMPLICANDO A DOCÊNCIA (DAD). **PACK Piloto: Inovação Pedagógica e Dilemas do Chão da Escola**. [S. l.: s. n.], 2026. 1 recurso eletrônico (HTML). Disponível em: https://github.com/descomplicandoadocencia/pack-m-ip/blob/main/index.html. Acesso em: 27 dez. 2026.
+
+### Citação no texto
+
+No sistema autor-data, utilize:
+
+- Primeira menção ou menção direta: `(DESCOMPLICANDO A DOCÊNCIA, 2026)`;
+- Forma narrativa: `Descomplicando a Docência (DAD, 2026)`.
+
+Sempre que citar uma adaptação ou transcrição de conteúdo, indique a mudança e mantenha a licença CC BY-SA 4.0. Exemplo: `(DESCOMPLICANDO A DOCÊNCIA, 2026, adaptado)`.
+
+### Dados sugeridos para atribuição
+
+- **Autor institucional:** Projeto Descomplicando a Docência (DAD)
+- **Título:** PACK Interativo DAD — Inovações Pedagógicas
+- **Ano:** 2026
+- **Versão:** conteúdo disponível neste repositório
+- **Licença:** Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional
+- **Endereço:** https://github.com/descomplicandoadocencia/pack-m-ip
+
+### Ao adaptar o conteúdo
+
+Uma atribuição que se adeque à licença deve informar:
+
+1. o título do PACK e o nome do Projeto DAD;
+2. o endereço do repositório original;
+3. o fato de que houve alterações, quando houver;
+4. o tipo de licença do original e o modo de distribuição da adaptação.
+
+Exemplo curto:
+
+> Adaptado de “PACK Interativo DAD — Inovações Pedagógicas”, do Projeto Descomplicando a Docência (DAD), disponível em https://github.com/descomplicandoadocencia/pack-m-ip, CC BY-SA 4.0.
+
+---
+
 ### Nota de Escopo (Licenciamento Duplo)
 
-O código-fonte técnico desta aplicação (`index.html` marcação estrutural, `css/styles.css` e `js/app.js`) é licenciado separadamente sob a **Licença MIT**, disponível no arquivo [`LICENSE`](./LICENSE).
+O código-fonte técnico desta aplicação — incluindo a marcação e o CSS e JavaScript incorporados em `index.html` — é licenciado separadamente sob a **Licença MIT**, disponível no arquivo [`LICENSE`](./LICENSE).
