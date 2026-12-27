@@ -21,6 +21,22 @@ Resumo legível por humanos: <https://creativecommons.org/licenses/by-sa/4.0/dee
 * **Sem restrições adicionais** — Você não pode aplicar termos jurídicos ou medidas de caráter tecnológico que restrinjam legalmente outros de fazerem algo que a licença permita.
 
 ---
+## Como citar este PACK conforme a ABNT
+Para referências em trabalhos acadêmicos, planos de formação ou documentos institucionais, considere o Pack como uma autoria coletiva do Projeto **Descomplicando a Docência (DAD)**.
+
+### Referência — ABNT NBR 6023
+Sugestão para o repositório completo:
+> DESCOMPLICANDO A DOCÊNCIA (DAD). **PACK Interativo DAD — Inovações Pedagógicas**. [S. l.]: Projeto Descomplicando a Docência, 2026. Disponível em: https://github.com/descomplicandoadocencia/pack-m-ip. Acesso em: 27 dez. 2026.
+Sugestão para a experiência exibida no arquivo `index.html`:
+> DESCOMPLICANDO A DOCÊNCIA (DAD). **PACK Piloto: Inovação Pedagógica e Dilemas do Chão da Escola**. [S. l.: s. n.], 2026. 1 recurso eletrônico (HTML). Disponível em: https://github.com/descomplicandoadocencia/pack-m-ip/blob/main/index.html. Acesso em: 27 dez. 2026.
+
+### Citação no texto
+No sistema autor-data, utilize:
+- Primeira menção ou menção direta: `(DESCOMPLICANDO A DOCÊNCIA, 2026)`;
+- Forma narrativa: `Descomplicando a Docência (DAD, 2026)`.
+Sempre que citar uma adaptação ou transcrição de conteúdo, indique a mudança e mantenha a licença CC BY-SA 4.0. Exemplo: `(DESCOMPLICANDO A DOCÊNCIA, 2026, adaptado)`.
+
+---
 
 ### Modelo Sugerido de Atribuição
 
