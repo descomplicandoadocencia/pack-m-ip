@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PACK Piloto | Edtech-DAD — Descomplicando a Docência</title>
+  <meta name="description" content="PACK interativo piloto da Edtech-DAD (Descomplicando a Docência) com dilemas escolares e alinhamento à BNCC, BNC-Formação e LBI." />
+
+  <!-- AJUSTAR NOME DO ARQUIVO conforme o arquivo real em assets/img no repositório -->
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/descomplicandoadocencia/descomplicandoadocencia/main/assets/img/favicon.png" />
+
+  <style>
+    :root {
+      --dad-primary: #0f4c5c;
+      --dad-primary-dark: #0a3340;
+      --dad-accent: #e36414;
+      --dad-secondary: #1e6f5c;
+      --dad-bg: #f4f7f9;
+      --dad-surface: #ffffff;
+      --dad-border: #d9e2ec;
+      --dad-text: #102a43;
+      --dad-muted: #486581;
+      --dad-ok-bg: #e6f6ec;
+      --dad-ok-border: #1b8a5a;
+      --dad-err-bg: #fdecec;
+      --dad-err-border: #c92a2a;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 8px rgba(16, 42, 67, 0.06);
+      --shadow-md: 0 10px 28px rgba(16, 42, 67, 0.10);
+      --max-w: 980px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--dad-bg);
+      color: var(--dad-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link WCAG AA */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--dad-accent);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      z-index: 1000;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; border-radius: 8px; }
+
+    /* Hero Institucional (Padrão PACK Orgânica MT) */
+    .pack-hero {
+      background: linear-gradient(135deg, var(--dad-primary-dark) 0%, var(--dad-primary) 58%, var(--dad-secondary) 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem 2.25rem;
+      border-bottom: 4px solid var(--dad-accent);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--dad-accent);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 0.95rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    .pack-hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .pack-hero p.subtitle {
+      font-size: 1.02rem;
+      color: #e6f2f5;
+      max-width: 72ch;
+    }
+
+    /* Barra de Navegação e Progresso Fixa */
+    .pack-nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--dad-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pack-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--dad-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--dad-primary), var(--dad-accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .stepper-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.65rem;
+      border: 1.5px solid var(--dad-border);
+      border-radius: var(--radius-md);
+      background: var(--dad-surface);
+      color: var(--dad-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--dad-primary);
+      color: var(--dad-primary);
+    }
+
+    .step-tab[aria-selected="true"] {
+      background: var(--dad-primary);
+      border-color: var(--dad-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 76, 92, 0.25);
+    }
+
+    .step-tab:focus-visible,
+    .btn:focus-visible,
+    .accordion-trigger:focus-visible,
+    .quiz-option:focus-visible {
+      outline: 3px solid var(--dad-accent);
+      outline-offset: 2px;
+    }
+
+    /* Container Principal e Controle de Telas */
+    .pack-main {
+      max-width: var(--max-w);
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .pack-screen {
+      display: none;
+      background: var(--dad-surface);
+      border: 1px solid var(--dad-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pack-screen.is-active {
+      display: block;
+      animation: screenFadeIn 0.32s ease-out;
+    }
+
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dad-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .pack-screen h2 {
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      color: var(--dad-primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .pack-screen p {
+      margin-bottom: 1rem;
+      color: var(--dad-text);
+    }
+
+    /* Infográfico SVG Inline */
+    .svg-figure {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--dad-border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .svg-figure svg {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+    }
+
+    .svg-figure figcaption {
+      font-size: 0.85rem;
+      color: var(--dad-muted);
+      margin-top: 0.6rem;
+    }
+
+    /* Acordeão de Problematização (Etapa 1) */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--dad-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background: #f8fafc;
+      border: none;
+      color: var(--dad-primary-dark);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-trigger[aria-expanded="true"] {
+      background: #e9f3f6;
+    }
+
+    .accordion-icon {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dad-accent);
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 1rem 1.15rem;
+      border-top: 1px solid var(--dad-border);
+    }
+
+    .accordion-panel.is-open { display: block; }
+
+    /* Carrossel de Microlearning (Etapa 2) */
+    .carousel-box {
+      border: 1px solid var(--dad-border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .micro-card { display: none; }
+    .micro-card.is-active { display: block; animation: screenFadeIn 0.25s ease; }
+
+    .micro-card h3 {
+      color: var(--dad-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--dad-border);
+    }
+
+    /* Quiz / Dilemas Interativos (Etapa 3) */
+    .quiz-card {
+      border: 1px solid var(--dad-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      background: #ffffff;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #e9f3f6;
+      color: var(--dad-primary-dark);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--dad-border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      color: var(--dad-text);
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--dad-primary);
+      background: #eef6f9;
+    }
+
+    .quiz-option.is-correct {
+      background: var(--dad-ok-bg);
+      border-color: var(--dad-ok-border);
+      font-weight: 600;
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--dad-err-bg);
+      border-color: var(--dad-err-border);
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+    }
+
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.ok { background: var(--dad-ok-bg); border-left: 4px solid var(--dad-ok-border); }
+    .quiz-feedback.err { background: var(--dad-err-bg); border-left: 4px solid var(--dad-err-border); }
+
+    /* Tabela Encarte Pedagógico (Etapa 4) */
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--dad-border);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e9f3f6;
+      color: var(--dad-primary-dark);
+      font-weight: 700;
+    }
+
+    /* Botões de Passagem de Tela (Rodapé de Cada Seção) */
+    .screen-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--dad-bg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--dad-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 76, 92, 0.22);
+    }
+    .btn-primary:hover { background: var(--dad-primary-dark); }
+
+    .btn-accent {
+      background: var(--dad-accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover { background: #c8540f; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--dad-primary);
+      border-color: var(--dad-primary);
+    }
+    .btn-outline:hover { background: #eef6f9; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .pack-footer {
+      max-width: var(--max-w);
+      margin: 0 auto 2rem;
+      padding: 0 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--dad-muted);
+    }
+
+    /* Responsividade */
+    @media (max-width: 720px) {
+      .stepper-tabs { grid-template-columns: repeat(2, 1fr); }
+      .screen-footer-nav { flex-direction: column-reverse; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+
+    /* Exportação em PDF A4 (@media print) */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff; color: #000; }
+      .pack-nav-shell, .screen-footer-nav, .carousel-controls, .no-print { display: none !important; }
+      .pack-screen {
+        display: block !important;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+        padding: 0.5rem 0;
+      }
+      .accordion-panel, .micro-card { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#pack-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- CABEÇALHO INSTITUCIONAL EDTECH-DAD -->
+  <header class="pack-hero">
+    <div class="hero-inner">
+      <div class="brand-bar">
+        <div class="brand-lockup">
+          <!-- AJUSTAR NOME DO ARQUIVO conforme o arquivo real em assets/img no repositório -->
+          <img
+            src="https://raw.githubusercontent.com/descomplicandoadocencia/descomplicandoadocencia/main/assets/img/logo.png"
+            alt="Logotipo Edtech-DAD — Descomplicando a Docência"
+            class="brand-logo"
+            onerror="this.style.display='none'; document.getElementById('dadLogoFallback').style.display='inline-flex';"
+          />
+          <span id="dadLogoFallback" class="brand-fallback" aria-hidden="true">DAD</span>
+          <strong>Edtech-DAD • Descomplicando a Docência</strong>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge">PACK Piloto Interativo</span>
+          <span class="badge">BNCC • BNC-Formação • LBI</span>
+          <span class="badge">WCAG AA • LGPD</span>
+        </div>
+      </div>
+
+      <h1>PACK Piloto: Inovação Pedagógica e Dilemas do Chão da Escola</h1>
+      <p class="subtitle">
+        Percurso interativo com navegação por telas, problematização investigativa, microlearning estruturado, tomada de decisão docente e encarte pedagógico imprimível em A4.
+      </p>
+    </div>
+  </header>
+
+  <!-- BARRA DE PROGRESSO E SELETOR DE TELAS -->
+  <nav class="pack-nav-shell" aria-label="Navegação por etapas do PACK">
+    <div class="pack-nav-inner">
+      <div class="progress-header">
+        <span id="progress-label">Tela 1 de 4 — #partiu</span>
+        <span id="progress-percent">25% concluído</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="25" aria-valuemax="100" aria-valuenow="25" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="stepper-tabs" role="tablist" aria-label="Etapas do percurso">
+        <button class="step-tab" role="tab" id="tab-0" aria-controls="screen-0" aria-selected="true" data-go="0">1. #partiu</button>
+        <button class="step-tab" role="tab" id="tab-1" aria-controls="screen-1" aria-selected="false" data-go="1">2. Bora lá!</button>
+        <button class="step-tab" role="tab" id="tab-2" aria-controls="screen-2" aria-selected="false" data-go="2">3. E aí, entendeu?</button>
+        <button class="step-tab" role="tab" id="tab-3" aria-controls="screen-3" aria-selected="false" data-go="3">4. Encarte Docente</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL (TELAS COM TRANSIÇÃO POR BOTÃO) -->
+  <main id="pack-content" class="pack-main">
+
+    <!-- ==================== TELA 1: #PARTIU ==================== -->
+    <section id="screen-0" class="pack-screen is-active" role="tabpanel" aria-labelledby="tab-0" tabindex="-1">
+      <span class="stage-kicker">Etapa 1 • Contextualização &amp; Problematização</span>
+      <h2>#partiu analisar o desafio real da prática docente!</h2>
+      <p>
+        Insira aqui o texto de abertura do seu <strong>pack-piloto</strong> conectando os dados do painel <strong>MapEdTech</strong> e os referenciais <strong>ENAP/IPEA</strong> ao cotidiano das redes públicas brasileiras.
+      </p>
+
+      <!-- Infográfico Vetorial SVG Inline -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 760 220" role="img" aria-labelledby="svgTitle1 svgDesc1">
+          <title id="svgTitle1">Fluxo do Percurso Formativo Edtech-DAD</title>
+          <desc id="svgDesc1">Diagrama em quatro blocos conectando diagnóstico, microlearning, dilemas escolares e encarte docente.</desc>
+          <rect x="15" y="45" width="165" height="120" rx="14" fill="#e9f3f6" stroke="#0f4c5c" stroke-width="2" />
+          <text x="97" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#0a3340">1. #partiu</text>
+          <text x="97" y="114" text-anchor="middle" font-size="12" fill="#486581">Contexto &amp; Dados</text>
+          <text x="97" y="132" text-anchor="middle" font-size="12" fill="#486581">(MapEdTech / ENAP)</text>
+
+          <path d="M185 105 L208 105" stroke="#e36414" stroke-width="3" marker-end="url(#arrow)" />
+
+          <rect x="210" y="45" width="165" height="120" rx="14" fill="#e9f3f6" stroke="#0f4c5c" stroke-width="2" />
+          <text x="292" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#0a3340">2. Bora lá!</text>
+          <text x="292" y="114" text-anchor="middle" font-size="12" fill="#486581">Microlearning &amp;</text>
+          <text x="292" y="132" text-anchor="middle" font-size="12" fill="#486581">Árvore de Decisão</text>
+
+          <path d="M380 105 L403 105" stroke="#e36414" stroke-width="3" />
+
+          <rect x="405" y="45" width="165" height="120" rx="14" fill="#e9f3f6" stroke="#0f4c5c" stroke-width="2" />
+          <text x="487" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#0a3340">3. E aí, entendeu?</text>
+          <text x="487" y="114" text-anchor="middle" font-size="12" fill="#486581">Dilemas Escolares</text>
+          <text x="487" y="132" text-anchor="middle" font-size="12" fill="#486581">&amp; Distratores</text>
+
+          <path d="M575 105 L598 105" stroke="#e36414" stroke-width="3" />
+
+          <rect x="600" y="45" width="145" height="120" rx="14" fill="#fff4eb" stroke="#e36414" stroke-width="2" />
+          <text x="672" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#0a3340">4. Encarte</text>
+          <text x="672" y="114" text-anchor="middle" font-size="12" fill="#486581">BNCC / LBI &amp;</text>
+          <text x="672" y="132" text-anchor="middle" font-size="12" fill="#486581">Exportação A4</text>
+        </svg>
+        <figcaption>Figura 1 — Arquitetura dialógica em telas do PACK Piloto Edtech-DAD.</figcaption>
+      </figure>
+
+      <h3>Problematização Investigativa (Acordeão)</h3>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>1. Por que tecnologia sem intencionalidade pedagógica não transforma a aprendizagem?</span>
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Pista investigativa:</strong> Substitua este bloco pelo primeiro dilema disparador do seu <code>pack-piloto</code>, articulando metodologias ativas e o contexto real da rede pública.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>2. Como conciliar acessibilidade (LBI) e ensino híbrido diante de infraestrutura desigual?</span>
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Pista investigativa:</strong> Substitua pelo segundo ponto de problematização do piloto, destacando desenho universal para a aprendizagem e recursos off-line/impressos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegação de Tela -->
+      <div class="screen-footer-nav">
+        <button class="btn btn-outline" disabled>← Tela Anterior</button>
+        <button class="btn btn-primary" data-go="1">Avançar para: Bora lá! →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 2: BORA LÁ! ==================== -->
+    <section id="screen-1" class="pack-screen" role="tabpanel" aria-labelledby="tab-1" tabindex="-1">
+      <span class="stage-kicker">Etapa 2 • Microlearning &amp; Mapa Estrutural</span>
+      <h2>Bora lá! Fundamentos práticos em pílulas</h2>
+      <p>
+        Navegue pelos cards abaixo para explorar os conceitos-chave do <strong>pack-piloto</strong> antes de avançar para os dilemas decisórios.
+      </p>
+
+      <div class="carousel-box" aria-live="polite">
+        <article class="micro-card is-active" data-card="0">
+          <h3>Card 1 de 3 • Diagnóstico Baseado em Evidências</h3>
+          <p>Espaço reservado para o Card 1 do <code>pack-piloto</code> (ex.: leitura de indicadores educacionais, co-ocorrências MapEdTech e mapeamento de barreiras de aprendizagem).</p>
+        </article>
+
+        <article class="micro-card" data-card="1">
+          <h3>Card 2 de 3 • Desenho Instrucional Inclusivo (BNCC &amp; LBI)</h3>
+          <p>Espaço reservado para o Card 2 do <code>pack-piloto</code> (ex.: como planejar roteiros acessíveis sem estereótipos capacitistas ou culpabilizantes).</p>
+        </article>
+
+        <article class="micro-card" data-card="2">
+          <h3>Card 3 de 3 • Árvore de Decisão Docente</h3>
+          <p>Espaço reservado para o Card 3 do <code>pack-piloto</code> (ex.: critérios práticos para escolher estratégias híbridas, digitais ou desplugadas conforme o perfil da turma).</p>
+        </article>
+
+        <div class="carousel-controls">
+          <button class="btn btn-outline" id="prev-card" type="button">← Card anterior</button>
+          <span id="card-counter" style="font-weight:700; color:var(--dad-muted);">1 / 3</span>
+          <button class="btn btn-outline" id="next-card" type="button">Próximo card →</button>
+        </div>
+      </div>
+
+      <!-- Navegação de Tela -->
+      <div class="screen-footer-nav">
+        <button class="btn btn-outline" data-go="0">← Voltar para: #partiu</button>
+        <button class="btn btn-primary" data-go="2">Avançar para: E aí, entendeu? →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 3: E AÍ, ENTENDEU? ==================== -->
+    <section id="screen-2" class="pack-screen" role="tabpanel" aria-labelledby="tab-2" tabindex="-1">
+      <span class="stage-kicker">Etapa 3 • Dilemas Escolares &amp; Tomada de Decisão</span>
+      <h2>E aí, entendeu? Valide suas decisões pedagógicas</h2>
+      <p>
+        Selecione uma alternativa em cada situação-problema para receber feedback imediato comentado (gabarito e análise do distrator).
+      </p>
+
+      <div class="quiz-card" data-question="q1">
+        <div class="quiz-meta">
+          <span class="tag-pill">Dilema 1 • Modelo Piloto</span>
+          <span class="tag-pill">BNC-Formação • LBI</span>
+        </div>
+        <p><strong>Situação-problema:</strong> Substitua este enunciado pelo Caso 1 do seu <code>pack-piloto</code>. Ao planejar uma atividade digital com a turma, um docente identifica estudantes sem conectividade residencial e uma estudante com baixa visão. Qual encaminhamento demonstra alinhamento à LBI e ao desenho universal?</p>
+        <div class="quiz-options">
+          <button class="quiz-option" type="button" data-correct="false" data-feedback="Distrator A: Dispensar o estudante da atividade gera exclusão pedagógica e viola o princípio da educação inclusiva (LBI).">
+            <strong>A)</strong> Dispensar os estudantes com barreiras de acesso e atribuir nota média automática.
+          </button>
+          <button class="quiz-option" type="button" data-correct="true" data-feedback="Correta (B)! Garantir alto contraste, navegação acessível e versão impressa equivalente elimina barreiras sem reduzir a expectativa de aprendizagem.">
+            <strong>B)</strong> Ofertar o roteiro digital acessível (alto contraste/teclado) integrado à versão impressa em A4 equivalente para uso off-line.
+          </button>
+          <button class="quiz-option" type="button" data-correct="false" data-feedback="Distrator C: Transferir a responsabilidade integral para a família desconsidera o papel de mediação acessível da escola.">
+            <strong>C)</strong> Solicitar que as famílias contratem internet privada e softwares pagos para acompanhar a aula.
+          </button>
+        </div>
+        <div class="quiz-feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Navegação de Tela -->
+      <div class="screen-footer-nav">
+        <button class="btn btn-outline" data-go="1">← Voltar para: Bora lá!</button>
+        <button class="btn btn-primary" data-go="3">Avançar para: Encarte Docente →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 4: ENCARTE PEDAGÓGICO ==================== -->
+    <section id="screen-3" class="pack-screen" role="tabpanel" aria-labelledby="tab-3" tabindex="-1">
+      <span class="stage-kicker">Etapa 4 • Encarte Pedagógico &amp; Governança</span>
+      <h2>Encarte Docente, Alinhamento Normativo e Curadoria (HITL)</h2>
+      <p>
+        Síntese de referência para formadores, coordenadores pedagógicos e documentação do piloto da <strong>Edtech-DAD</strong>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensão</th>
+              <th>Diretriz Aplicada ao PACK Piloto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alinhamento Normativo</strong></td>
+              <td>BNCC, BNC-Formação e Lei Brasileira de Inclusão (LBI — Lei nº 13.146/2015).</td>
+            </tr>
+            <tr>
+              <td><strong>Referencial Técnico</strong></td>
+              <td>Painel MapEdTech e publicações ENAP / IPEA voltadas às redes públicas brasileiras.</td>
+            </tr>
+            <tr>
+              <td><strong>Acessibilidade &amp; Privacidade</strong></td>
+              <td>Conformidade WCAG AA (contraste ≥ 4.5:1, foco por teclado) e LGPD (zero cookies/PII; telemetria local em memória).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:1rem;">
+        <strong>Status de Telemetria (xAPI em memória):</strong>
+        <span id="telemetry-status">0 eventos registrados nesta sessão.</span>
+      </p>
+
+      <!-- Navegação de Tela -->
+      <div class="screen-footer-nav">
+        <button class="btn btn-outline" data-go="2">← Voltar para: E aí, entendeu?</button>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <button class="btn btn-outline" data-go="0">↺ Reiniciar Percurso</button>
+          <button class="btn btn-accent no-print" type="button" onclick="window.print()">🖨️ Exportar PDF (A4)</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pack-footer">
+    Edtech-DAD • Descomplicando a Docência | Arquitetura inspirada no padrão PACK Interativo (WCAG AA • LGPD • xAPI).
+  </footer>
+
+  <script>
+    (() => {
+      const screens = Array.from(document.querySelectorAll('.pack-screen'));
+      const tabs = Array.from(document.querySelectorAll('.step-tab'));
+      const progressBar = document.getElementById('progress-bar');
+      const progressFill = document.getElementById('progress-fill');
+      const progressLabel = document.getElementById('progress-label');
+      const progressPercent = document.getElementById('progress-percent');
+      const telemetryStatus = document.getElementById('telemetry-status');
+
+      const screenNames = ['#partiu', 'Bora lá!', 'E aí, entendeu?', 'Encarte Docente'];
+      let currentScreen = 0;
+
+      // Telemetria xAPI (H5P com fallback em memória — LGPD compliant)
+      window.PACK_XAPI_LOG = window.PACK_XAPI_LOG || [];
+      function emitXAPI(verb, objectName, extra = {}) {
+        const statement = {
+          timestamp: new Date().toISOString(),
+          verb,
+          object: objectName,
+          ...extra
+        };
+        window.PACK_XAPI_LOG.push(statement);
+        if (window.H5P && window.H5P.externalDispatcher) {
+          window.H5P.externalDispatcher.trigger('xAPI', statement);
+        }
+        if (telemetryStatus) {
+          telemetryStatus.textContent = `${window.PACK_XAPI_LOG.length} evento(s) registrado(s) em window.PACK_XAPI_LOG.`;
+        }
+      }
+
+      // Controle de Passagem de Telas
+      function goToScreen(index) {
+        const target = Math.max(0, Math.min(screens.length - 1, Number(index)));
+        currentScreen = target;
+
+        screens.forEach((sec, i) => {
+          sec.classList.toggle('is-active', i === target);
+        });
+
+        tabs.forEach((tab, i) => {
+          tab.setAttribute('aria-selected', String(i === target));
+        });
+
+        const pct = Math.round(((target + 1) / screens.length) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressBar.setAttribute('aria-valuenow', String(pct));
+        progressLabel.textContent = `Tela ${target + 1} de ${screens.length} — ${screenNames[target]}`;
+        progressPercent.textContent = `${pct}% concluído`;
+
+        // Foco acessível e rolagem suave para o topo do conteúdo
+        screens[target].focus({ preventScroll: true });
+        document.getElementById('pack-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        emitXAPI('experienced', `Tela ${target + 1}: ${screenNames[target]}`);
+      }
+
+      // Acionamento pelos botões "Anterior / Próxima Tela" e pelas abas do topo
+      document.querySelectorAll('[data-go]').forEach(btn => {
+        btn.addEventListener('click', () => goToScreen(btn.dataset.go));
+      });
+
+      // Atalho de teclado (Alt + Setas) para navegação acessível
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && e.key === 'ArrowRight' && currentScreen < screens.length - 1) {
+          goToScreen(currentScreen + 1);
+        } else if (e.altKey && e.key === 'ArrowLeft' && currentScreen > 0) {
+          goToScreen(currentScreen - 1);
+        }
+      });
+
+      // Acordeão de Problematização
+      document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          trigger.nextElementSibling.classList.toggle('is-open', !expanded);
+          if (!expanded) emitXAPI('interacted', trigger.innerText.trim());
+        });
+      });
+
+      // Carrossel de Microlearning (Etapa 2)
+      const cards = Array.from(document.querySelectorAll('.micro-card'));
+      const cardCounter = document.getElementById('card-counter');
+      let currentCard = 0;
+
+      function showCard(idx) {
+        currentCard = (idx + cards.length) % cards.length;
+        cards.forEach((c, i) => c.classList.toggle('is-active', i === currentCard));
+        cardCounter.textContent = `${currentCard + 1} / ${cards.length}`;
+        emitXAPI('progressed', `Microlearning Card ${currentCard + 1}`);
+      }
+
+      document.getElementById('prev-card')?.addEventListener('click', () => showCard(currentCard - 1));
+      document.getElementById('next-card')?.addEventListener('click', () => showCard(currentCard + 1));
+
+      // Motor de Quiz / Dilemas (Etapa 3)
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        const options = card.querySelectorAll('.quiz-option');
+        const feedbackBox = card.querySelector('.quiz-feedback');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', () => {
+            const isCorrect = opt.dataset.correct === 'true';
+            options.forEach(o => {
+              o.classList.remove('is-correct', 'is-wrong');
+            });
+            opt.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+
+            feedbackBox.textContent = opt.dataset.feedback;
+            feedbackBox.className = `quiz-feedback is-visible ${isCorrect ? 'ok' : 'err'}`;
+            emitXAPI('answered', card.dataset.question, { success: isCorrect });
+          });
+        });
+      });
+
+      emitXAPI('initialized', 'PACK Piloto Edtech-DAD');
+    })();
+  </script>
+</body>
+</html>
