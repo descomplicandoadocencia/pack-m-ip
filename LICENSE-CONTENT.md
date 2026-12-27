@@ -1,6 +1,6 @@
 # Licença de Conteúdo Educacional — Creative Commons CC BY-SA 4.0
 
-Os materiais educacionais deste repositório — incluindo a **Trilha de Minicursos**, os **casos disparadores**, os **cenários do simulador ramificado**, o **banco de 6 casos práticos e diagnósticos de distratores**, os **7 infográficos vetoriais SVG**, o **Encarte Pedagógico Formador** e a documentação pedagógica em Markdown — são licenciados sob:
+Os materiais educacionais deste repositório — incluindo os **textos pedagógicos**, os **casos disparadores**, os **cenários de decisão**, o **dilema prático e seus feedbacks**, o **infográfico vetorial SVG inline**, o **Encarte Pedagógico Docente** e a documentação em Markdown — são licenciados sob:
 
 ## Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)
 
@@ -30,4 +30,4 @@ Resumo legível por humanos: <https://creativecommons.org/licenses/by-sa/4.0/dee
 
 ### Nota de Escopo (Licenciamento Duplo)
 
-O código-fonte técnico desta aplicação (`index.html` marcação estrutural, `css/styles.css` e `js/app.js`) é licenciado separadamente sob a **Licença MIT**, disponível no arquivo [`LICENSE`](./LICENSE).
+O código-fonte técnico desta aplicação — incluindo a marcação e o CSS e JavaScript incorporados em `index.html` — é licenciado separadamente sob a **Licença MIT**, disponível no arquivo [`LICENSE`](./LICENSE).
